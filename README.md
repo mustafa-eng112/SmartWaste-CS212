@@ -13,7 +13,7 @@ A console program in C++ that manages smart garbage bins in a city. Each bin has
 | Stack | Saves every dispatch so the last one can be undone |
 | BST | Bins ordered by fill level, used for alerts, traversals and search |
 
-Algorithms: **Bubble Sort** (sort bins by fill level) and **Binary Search** (find a bin by fill level after sorting).
+Algorithms: **Bubble Sort** (sort bins by fill level), then a fill level is searched in the **Linked List** (node by node) and in the **BST**.
 
 All data structures are written by hand, no STL containers are used.
 
@@ -78,7 +78,7 @@ When the program starts, the menu shows up:
 | 5 | Show all bins |
 | 6 | Send a truck to the first urgent bin in the queue. Its fill becomes 0% and status Collected |
 | 7 | Undo the last dispatch, the bin gets its old fill back |
-| 8 | Show bins above an alert level, BST traversals (inorder, preorder, postorder), bubble sort, then search a fill % using binary search and the BST |
+| 8 | Show bins above an alert level, BST traversals (inorder, preorder, postorder), bubble sort, then search a fill % in the linked list and the BST |
 | 9 | Show the urgent queue and the undo stack |
 | 0 | Exit |
 
