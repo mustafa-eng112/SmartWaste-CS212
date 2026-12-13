@@ -3,20 +3,34 @@
 All tests were run on the final version of the program.
 Inputs are written in the order they are typed (menu choice first).
 
+## Test Data
+
+The normal cases run one after another in the same session, starting with these five bins:
+
+| ID | Zone | Fill | Status |
+|---|---|---|---|
+| 101 | plaza | 50% | Normal |
+| 102 | market | 90% | Urgent |
+| 103 | sadatcity | 30% | Normal |
+| 104 | maadi | 87% | Urgent |
+| 105 | gardencity | 60% | Normal |
+
+The edge and invalid input cases each start from an empty program.
+
 ## 1. Normal Cases
 
-| ID | Test | Input | Expected Result | Actual Result | Outcome |
-|---|---|---|---|---|---|
-| TC01 | Add a normal bin | 1 → id 1, zone Downtown, fill 50 | Bin added with status Normal | "Bin added", status: Normal | Pass |
-| TC02 | Add an urgent bin | 1 → id 2, zone Market, fill 85 → 9 | Bin added and goes to the queue | "Bin added", queue shows Bin 2 (Market) - 85% | Pass |
-| TC03 | Search bin by ID | 4 → id 1 | Show bin 1 details | ID: 1, Zone: Downtown, Fill: 50%, Normal | Pass |
-| TC04 | Update bin fill | 2 → id 1, zone Downtown, fill 90 → 9 | Status becomes Urgent and bin enters the queue | "Bin updated", queue shows Bin 1 - 90% | Pass |
-| TC05 | Delete bin | 3 → id 1 → 5 | Bin removed from the list | "Bin deleted", then "No bins yet" | Pass |
-| TC06 | Display all bins | add bins 1 and 2 → 5 | Both bins printed | Bin 1 (Normal) and Bin 2 (Urgent) printed | Pass |
-| TC07 | Dispatch urgent bin | add bin 2 (85%) → 6 → 4 → id 2 | Truck sent, fill becomes 0, status Collected | "Truck sent to bin 2", Fill: 0%, Collected | Pass |
-| TC08 | Undo last dispatch | dispatch bin 2 → 7 → 4 → id 2 | Bin goes back to 85% Urgent | "Undo done for bin 2", Fill: 85%, Urgent | Pass |
-| TC09 | Queue order (FIFO) | add bin 2 (85%) then bin 3 (95%) → 6 → 9 | First added bin is dispatched first | Truck sent to bin 2, queue has bin 3, stack has bin 2 | Pass |
-| TC10 | Alert, traversals, sort and search | bins 50%, 85%, 20% → 8 → alert 70 → search 50 | Alert shows 85% bin, sorted ascending, 50% found | Alert: Bin 2; sorted 20, 50, 85; both searches found bin 1 | Pass |
+| ID | Test | Input | Expected Result | Actual Result | Screenshot | Outcome |
+|---|---|---|---|---|---|---|
+| TC01 | Add an urgent bin | 1 → id 102, zone market, fill 90 | Bin added with status Urgent and goes to the queue | "Bin added" | 2-add-bin.png | Pass |
+| TC02 | Display all bins | 5 | All five bins printed with zone, fill and status | 101 plaza 50% Normal, 102 market 90% Urgent, 103 sadatcity 30% Normal, 104 maadi 87% Urgent, 105 gardencity 60% Normal | 3-display.png | Pass |
+| TC03 | Search bin by ID | 4 → id 103 | Show bin 103 details | ID: 103, Zone: sadatcity, Fill: 30%, Status: Normal | 4-search.png | Pass |
+| TC04 | Update bin fill | 2 → id 103, zone cadatcity, fill 100 → 5 | Status becomes Urgent and bin enters the queue | Bin 103: cadatcity, Fill: 100%, Status: Urgent | 5-update.png | Pass |
+| TC05 | Queue order (FIFO) | 9 | Bins in the order they became urgent: 102, 104, 103 | Queue: 102 (90%), 104 (87%), 103 (100%), "Next truck goes to bin 102" | 6-queue.png | Pass |
+| TC06 | Dispatch urgent bin | 6 → 9 | Truck goes to bin 102, bin 102 leaves the queue and is pushed on the stack | Queue: 104, 103, "Next truck goes to bin 104". Stack: Bin 102 (market) - 90%, "Undo will restore bin 102" | 7-dispatch.png | Pass |
+| TC07 | Undo last dispatch | 7 → 4 → id 102 | Bin 102 goes back to 90% Urgent | "Undo done for bin 102", ID: 102, Fill: 90%, Status: Urgent | 8-undo.png | Pass |
+| TC08 | BST alert and traversals | 8 → alert 80 | Bins >= 80% printed sorted by fill, then inorder, preorder and postorder | Alert: 104 (87%), 102 (90%), 103 (100%). Inorder: 50, 60, 87, 90, 100. Preorder: [101:50%] [103:100%] [104:87%] [105:60%] [102:90%]. Postorder: [105:60%] [102:90%] [104:87%] [103:100%] [101:50%] | 9-bst.png | Pass |
+| TC09 | Delete bin | 3 → id 105 → 5 | Bin 105 removed, bins 101 to 104 remain | Bins 101, 102, 103, 104 printed | 10-delete.png | Pass |
+| TC10 | Sort and search | 8 → alert 80 → search 50 | Bubble sort gives 50, 60, 87, 90, 100 and 50% is found in both searches | Sorted: 101, 105, 104, 102, 103. "List search: found bin 101 at 50%", "BST search: found bin 101 at 50%" | 11-sort-searching.png | Pass |
 
 ## 2. Edge Cases
 
@@ -29,7 +43,7 @@ Inputs are written in the order they are typed (menu choice first).
 | TC15 | Fill 79% | 1 → id 5, fill 79 | Status Normal | Status: Normal | Pass |
 | TC16 | Fill 0% and 100% | 1 → id 6 fill 0, id 7 fill 100 | Both accepted | Bin 6 Normal, Bin 7 Urgent | Pass |
 | TC17 | Option 8 with no bins | 8 | Message no bins | "No bins yet" | Pass |
-| TC18 | Search fill not in list | bin 50% → 8 → search 33 | Not found in both searches | "Binary search: not found", "BST search: not found" | Pass |
+| TC18 | Search fill not in list | bin 50% → 8 → search 33 | Not found in both searches | "List search: not found", "BST search: not found" | Pass |
 | TC19 | Delete first and last node | bins 1, 2, 3 → delete 1 → delete 3 → 5 | Only bin 2 left | Only Bin 2 displayed | Pass |
 | TC20 | Update urgent bin to below 80% | bin 2 (85%) → 2 → fill 40 → 9 | Bin removed from queue | "Queue is empty" | Pass |
 | TC21 | Update urgent bin and it stays urgent | bin 2 (85%) → 2 → fill 95 → 9 | Bin stays once in queue with new fill | Queue has Bin 2 - 95% only once | Pass |
@@ -38,18 +52,18 @@ Inputs are written in the order they are typed (menu choice first).
 
 ## 3. Invalid Input Cases
 
-| ID | Test | Input | Expected Result | Actual Result | Outcome |
-|---|---|---|---|---|---|
-| TC24 | Letters in menu | abc | Error message and ask again | "Invalid, enter number between 0 and 9" | Pass |
-| TC25 | Menu choice out of range | 15 | Error message and ask again | "Invalid, enter number between 0 and 9" | Pass |
-| TC26 | Duplicate ID | add id 1 twice | Second add refused | "This id already exists" | Pass |
-| TC27 | Fill more than 100 | fill 150 then 60 | 150 refused, 60 accepted | Error message, then bin added with 60% | Pass |
-| TC28 | Negative fill | fill -5 then 30 | -5 refused, 30 accepted | Error message, then bin added with 30% | Pass |
-| TC29 | Search ID that doesn't exist | 4 → id 99 | Not found message | "Bin not found" | Pass |
-| TC30 | Delete ID that doesn't exist | bin 1 exists → 3 → id 99 | Not found message | "Bin not found" | Pass |
-| TC31 | Update ID that doesn't exist | 2 → id 99 | Not found message | "Bin not found" | Pass |
-| TC32 | ID = 0 | 1 → id 0 then 10 | 0 refused, 10 accepted | Error message, then bin 10 added | Pass |
-| TC33 | Letters in ID | 1 → id ab then 11 | Refused, ask again | Error message, then bin 11 added | Pass |
+| ID | Test | Input | Expected Result | Actual Result | Screenshot | Outcome |
+|---|---|---|---|---|---|---|
+| TC24 | Letters in menu | abc then 1 | Error message and ask again | "Invalid, enter number between 0 and 9", then option 1 runs | 12-invalidation.png | Pass |
+| TC25 | Menu choice out of range | 15 | Error message and ask again | "Invalid, enter number between 0 and 9" | - | Pass |
+| TC26 | Duplicate ID | 1 → id 101 (already exists) | Add refused | "This id already exists" | 12-invalidation.png | Pass |
+| TC27 | Fill more than 100 | 1 → id 106, zone giza, fill 150 then 70 | 150 refused, 70 accepted | "Invalid, enter number between 0 and 100", then "Bin added" | 12-invalidation.png | Pass |
+| TC28 | Negative fill | fill -5 then 30 | -5 refused, 30 accepted | Error message, then bin added with 30% | - | Pass |
+| TC29 | Search ID that doesn't exist | 4 → id 99 | Not found message | "Bin not found" | - | Pass |
+| TC30 | Delete ID that doesn't exist | bin 1 exists → 3 → id 99 | Not found message | "Bin not found" | - | Pass |
+| TC31 | Update ID that doesn't exist | 2 → id 99 | Not found message | "Bin not found" | - | Pass |
+| TC32 | ID = 0 | 1 → id 0 then 10 | 0 refused, 10 accepted | "Invalid, enter number between 1 and 99999", then bin 10 added | - | Pass |
+| TC33 | Letters in ID | 1 → id ab then 11 | Refused, ask again | "Invalid, enter number between 1 and 99999", then bin 11 added | - | Pass |
 
 ## Summary
 
