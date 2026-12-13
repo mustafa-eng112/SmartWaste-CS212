@@ -1,16 +1,12 @@
 #include <iostream>
 #include <string>
 using namespace std;
-
-// each bin has id, zone, fill % and status
 struct Bin {
     int id;
     string zone;
     int fill;
     string status;
 };
-
-// read the number as string so letters dont crash the program
 int readNum(int low, int high) {
     string s;
     while (true) {
